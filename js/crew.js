@@ -11,7 +11,8 @@ export const CREW=[
  {n:'Laggy',hat:'elf',bg:'#c88a9a',coat:'#1d8a57'},
  {n:'Matt',hat:'top',bg:'#a8b87a',coat:'#4a4e59'},
  {n:'Rik',hat:'muffs',bg:'#8a9ad8',coat:'#d6487e'},
- {n:'BL',hat:'cone',bg:'#d8a07a',coat:'#22406f'}];
+ {n:'BL',hat:'cone',bg:'#d8a07a',coat:'#22406f'},
+ {n:'Grady',hat:'chef',bg:'#7a9ac8',coat:'#c8501f'}];
 const PI=Math.PI;
 /* a 300 x 380 print: picture on top, name underneath */
 export function print(c,p,i,LF,img){const w=300,h=380;c.fillStyle='#f0e2c4';c.fillRect(0,0,w,h);c.save();c.beginPath();c.rect(18,18,264,280);c.clip();
@@ -31,5 +32,6 @@ export function print(c,p,i,LF,img){const w=300,h=380;c.fillStyle='#f0e2c4';c.fi
   if(p.hat=='elf'){po('#1d8a45',[-60,-32],[-34,-92],[30,-138],[24,-84],[60,-32]);rc(X-64,Y-46,128,22,'#d8232a');el(X+32,Y-132,12,12,'#ffd23a');for(const e of E)po('#edbd98',[e*52,-10],[e*96,-34],[e*54,18])}
   if(p.hat=='top'){rc(X-86,Y-50,172,13,'#17181d');rc(X-50,Y-140,100,92,'#17181d');rc(X-50,Y-68,100,17,'#c8201f')}
   if(p.hat=='muffs'){c.strokeStyle='#d6487e';c.lineWidth=12;c.beginPath();c.arc(X,Y-6,70,PI,0);c.stroke();for(const e of E)el(X+e*66,Y+4,20,27,'#ff7cc0')}
+  if(p.hat=='chef'){el(X-36,Y-96,36,32,'#fff');el(X+36,Y-96,36,32,'#fff');el(X,Y-112,40,34,'#fff');rc(X-54,Y-90,108,48,'#f4f1ea');rc(X-54,Y-50,108,5,'#d5cfc2')}
   if(p.hat=='cone'){rc(X-72,Y-52,144,16,'#e8651c');po('#f0731f',[-50,-50],[-9,-150],[9,-150],[50,-50]);po('#fff',[-37,-82],[-25,-110],[25,-110],[37,-82])}}
  c.restore();c.fillStyle='#a92622';c.textAlign='center';c.textBaseline='middle';let f=58;do{c.font=`${f}px ${LF}`;f-=2}while(c.measureText(p.n).width>250);c.fillText(p.n,w/2,341)}
