@@ -43,7 +43,7 @@ export class Games{
  /* the bar games. g: which one, m: what to do */
  in(k){const v=this.bv[k],me=this.o.me();return(v.pl||v.bets).some(p=>p.id===me)}
  play(g,m,x={}){this.ask({a:'g',g,m,x})}
- unlobby(but){for(const k in GN)if(k!=but&&k!='tort'&&this.bv[k].st=='lobby'&&this.in(k))this.play(k,'leave');if(but&&this.dt.st=='lobby'&&this.dt.pl.some(p=>p.id===this.o.me()))this.dart('leave')}
+ unlobby(but){for(const k in GN)if(k!=but&&k!='tort'&&k!='triv'&&this.bv[k].st=='lobby'&&this.in(k))this.play(k,'leave');if(but&&this.dt.st=='lobby'&&this.dt.pl.some(p=>p.id===this.o.me()))this.dart('leave')}
  stake(g,n){const w=Math.max(0,this.o.wallet()),own=Math.min(w,n);this.o.take(own);this.o.escrow(g,own)}
  enter(g){this.unlobby(g);this.stake(g,5);this.play(g,'join')}
  wager(i,n){this.stake('tort',n);this.play('tort','bet',{i,n})}
