@@ -6,7 +6,7 @@ export const CREW=[
  {n:'Coz',photo:'images/coz.jpg',hat:'cowboy',bg:'#d8b86a',coat:'#8a3fb0'},
  {n:'Billy',photo:'images/billy.jpg',hat:'antlers',bg:'#8ab88a',coat:'#c8201f'},
  {n:'EJ',hat:'beanie',bg:'#c8987a',coat:'#2f62b8'},
- {n:'Varsam',hat:'crown',bg:'#98a8b8',coat:'#7a1f3a'},
+ {n:'Varsam',photo:'images/varsam.jpg',hat:'crown',bg:'#98a8b8',coat:'#7a1f3a'},
  {n:'Chadd',photo:'images/chadd.jpg',hat:'cap',bg:'#7ab8b0',coat:'#e0862a'},
  {n:'Laggy',photo:'images/laggy.jpg',hat:'elf',bg:'#c88a9a',coat:'#1d8a57'},
  {n:'Matt',photo:'images/matt.jpg',hat:'top',bg:'#a8b87a',coat:'#4a4e59'},
