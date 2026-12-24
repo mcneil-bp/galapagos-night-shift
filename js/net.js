@@ -26,7 +26,7 @@ export class Net{
  take(id,m){if(m.t=='p'){const s=this.pos(m.s);if(!s)return;this.all({t:'p',id,s},id);this.cb.pos(id,s)}
   else if(m.t=='e'&&m.e&&typeof m.e.k=='string'){this.all({t:'e',id,e:m.e},id);this.cb.event(id,m.e)}
   else if(m.t=='look'){const p=this.ps.get(id);Object.assign(p,this.card({...p,...m}));this.all({t:'look',p},id);this.cb.look(p)}}
- pos(s){return Array.isArray(s)&&s.length>=7?[num(s[0],-900,900),num(s[1],-60,400),num(s[2],-900,900),num(s[3],-1e4,1e4),num(s[4],-40,40),num(s[5],-1,1),num(s[6],0,99)|0]:null}
+ pos(s){return Array.isArray(s)&&s.length>=7?[num(s[0],-900,900),num(s[1],-60,400),num(s[2],-900,900),num(s[3],-1e4,1e4),num(s[4],-40,40),num(s[5],-1,1),num(s[6],0,99)|0,num(s[7],0,9)|0,num(s[8],0,9)|0,num(s[9],0,9)|0]:null}
  /* ---- joining ---- */
  async enter(code,me){await this.lib();this.self=me;this.code=code;return new Promise((res,rej)=>{const p=this.p=this.peer();let done=false;const fail=e=>{if(done)return;done=true;clearTimeout(t);try{p.destroy()}catch(x){}rej(e)};const t=setTimeout(()=>fail(new Error('slow')),18000);p.on('error',fail);
    p.on('open',()=>{const c=this.hc=p.connect(PRE+code,{reliable:true});let seen=performance.now();clearInterval(this.beat);this.beat=setInterval(()=>{if(!this.on||this.host)return;try{c.open&&c.send({t:'hb'})}catch(e){}if(performance.now()-seen>HUSH)lost()},3000);c.on('open',()=>c.send({t:'hi',name:me.name,color:me.color,look:me.look}));c.on('data',m=>{seen=performance.now();if(!m||typeof m!='object')return;
@@ -36,6 +36,7 @@ export class Net{
  /* ---- sending ---- */
  sendPos(s){if(!this.on)return;if(this.host)this.all({t:'p',id:0,s});else this.hc.open&&this.hc.send({t:'p',s})}
  sendEvent(e){if(!this.on)return;if(this.host)this.all({t:'e',id:0,e});else this.hc.open&&this.hc.send({t:'e',e})}
+ to(id,e){const c=this.con.get(id);if(this.host&&c&&c.open)try{c.send({t:'e',id:0,e})}catch(x){}}
  sendState(st){if(this.on&&this.host)this.all({t:'s',st})}
  sendLook(me){this.self={...this.self,...me};if(!this.on)return;const p=this.card({...this.self,id:this.me});if(this.host)this.all({t:'look',p});else this.hc.open&&this.hc.send({t:'look',name:p.name,color:p.color,look:p.look})}
  bye(){if(!this.on)return;try{this.host?this.all({t:'bye'}):this.hc.send({t:'bye'})}catch(e){}}
