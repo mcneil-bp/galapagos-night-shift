@@ -1,6 +1,7 @@
 // Clubhouse games: one shared poker table, one darts match, the jukebox queue.
 // The host (or a solo player) keeps the real copy; everyone else sends requests and gets the results back.
 import {Table} from './poker.js';
+import {Desk} from './race.js';
 export const RING=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 /* board radius is 1. Rings are a little wider than a real board so it is fun */
 export const R3=[.555,.655],R2=[.905,1],BULL=[.062,.14];
@@ -25,8 +26,8 @@ export class Darts{
 }
 export class Games{
  /* o: net, me() -> id, card(id) -> {name,color}, give(n), take(n), escrow(n), toast, song(f,now,id) */
- constructor(o){this.o=o;this.fresh();this.pk=this.table.view();this.dt=this.darts.view();this.hole=null;this.onchange=()=>{};this.onsay=()=>{}}
- fresh(){const pay=(kind)=>(id,n,loan=0)=>this.to(id,{k:'cp',n:Math.max(0,n-loan),g:kind});const say=(n,l)=>this.all({k:'cy',n,l});this.table=new Table({hole:(id,c,h)=>this.to(id,{k:'ch',c,h}),pay:pay('poker'),say});this.darts=new Darts({pay:pay('darts'),say});this.sv=this.sd=-1;this.st=0}
+ constructor(o){this.o=o;this.fresh();this.pk=this.table.view();this.dt=this.darts.view();this.rc=this.desk.view();this.hole=null;this.onrace=()=>{};this.onchange=()=>{};this.onsay=()=>{}}
+ fresh(){const pay=(kind)=>(id,n,loan=0)=>this.to(id,{k:'cp',n:Math.max(0,n-loan),g:kind});const say=(n,l)=>this.all({k:'cy',n,l});this.table=new Table({hole:(id,c,h)=>this.to(id,{k:'ch',c,h}),pay:pay('poker'),say});this.darts=new Darts({pay:pay('darts'),say});this.desk=new Desk({pay:pay('race')});this.sv=this.sd=this.sr=-1;this.st=0}
  get boss(){return!this.o.net.on||this.o.net.host}
  all(e){this.o.net.on&&this.o.net.sendEvent(e);this.got(e)}
  to(id,e){if(typeof id=='string')return;if(id===this.o.me())this.got(e);else this.o.net.to(id,e)}
@@ -40,16 +41,17 @@ export class Games{
   else if(m.a=='rebuy'){const b=Math.max(1,Math.min(500,n)),l=Math.max(0,Math.min(b,Math.round(+m.loan)||0));if(!T.rebuy(id,b,l))this.to(id,{k:'cp',n:b-l,g:'poker',full:1})}
   else if(m.a=='stand')T.leave(id);else if(['fold','call','raise'].includes(m.a))T.act(id,m.a,n);
   else if(m.a=='djoin')D.join(id,c.name,c.color);else if(m.a=='dleave')D.leave(id);else if(m.a=='dstart')D.start(id);else if(m.a=='dthrow')D.throw(id,m.x,m.y);
+  else if(m.a=='rjoin')this.desk.join(id);else if(m.a=='rleave')this.desk.leave(id);else if(m.a=='rset')this.desk.set(id,m.tk,m.mi);else if(m.a=='rstart')this.desk.start(id,this.desk.humans.map(p=>((this.o.card(p.id)||{}).name||'').toLowerCase()));else if(m.a=='rready')this.desk.ready(id);else if(m.a=='rfin')this.desk.fin(id,+m.t);
   else if(m.a=='song')this.o.song(m.f,!!m.now,id)}
- gone(id){if(this.boss){this.table.leave(id);this.darts.leave(id)}}
- tick(dt){if(!this.boss)return;this.table.tick(dt);this.darts.tick(dt);this.st-=dt;const late=this.st<0;if(late)this.st=2.5;const T=this.table,D=this.darts;if(T.v!=this.sv||late&&T.humans){this.sv=T.v;this.all({k:'cs',pk:T.view()})}if(D.v!=this.sd||late&&D.st!='idle'){this.sd=D.v;this.all({k:'cs',dt:D.view()})}}
+ gone(id){if(this.boss){this.table.leave(id);this.darts.leave(id);this.desk.leave(id)}}
+ tick(dt){if(!this.boss)return;this.table.tick(dt);this.darts.tick(dt);this.desk.tick(dt,this.o.clock(),this.o.prog,this.o.eta);this.st-=dt;const late=this.st<0;if(late)this.st=2.5;const T=this.table,D=this.darts;if(T.v!=this.sv||late&&T.humans){this.sv=T.v;this.all({k:'cs',pk:T.view()})}if(D.v!=this.sd||late&&D.st!='idle'){this.sd=D.v;this.all({k:'cs',dt:D.view()})}const K=this.desk;if(K.v!=this.sr||late&&K.st!='idle'){this.sr=K.v;this.all({k:'cs',rc:K.view()})}}
  /* something arrived from the host (or from our own copy) */
  got(e){if(e.k=='cs'){if(e.pk&&Array.isArray(e.pk.s)&&Array.isArray(e.pk.b)){const old=this.pk;this.pk=e.pk;this.pk.at=performance.now();const s=this.pk.s[this.mySeat()];if(s)this.o.escrow('poker',Math.max(0,s.k+s.p-s.o));if(old.h!=e.pk.h&&this.hole&&this.hole.h!=e.pk.h)this.hole=null;this.onchange('pk',old)}
-   if(e.dt&&Array.isArray(e.dt.pl)){const old=this.dt;this.dt=e.dt;if(e.dt.st!='lobby'&&e.dt.st!='play'&&old.st!=e.dt.st)this.o.escrow('darts',0);this.onchange('dt',old)}}
+   if(e.rc&&Array.isArray(e.rc.pl)){const old=this.rc;this.rc=e.rc;this.onrace(e.rc,old)}if(e.dt&&Array.isArray(e.dt.pl)){const old=this.dt;this.dt=e.dt;if(e.dt.st!='lobby'&&e.dt.st!='play'&&old.st!=e.dt.st)this.o.escrow('darts',0);this.onchange('dt',old)}}
   else if(e.k=='ch'&&Array.isArray(e.c)){this.hole={c:e.c,h:e.h};this.onchange('hole')}
   else if(e.k=='cp'){const n=Math.max(0,Math.min(1e6,Math.round(+e.n)||0));this.o.escrow(e.g,0);this.o.give(n);this.onchange('pay',{n,g:e.g,full:e.full})}
   else if(e.k=='cy')this.onsay(String(e.n).slice(0,14),String(e.l).slice(0,120))}
  event(id,e){if(e.k=='cl'){if(this.o.net.host)this.handle(id,e);return true}if(['cs','ch','cp','cy'].includes(e.k)){if(id===0&&!this.o.net.host)this.got(e);return true}return false}
  /* the host left: chips come home, and this player's own copy takes over */
- orphan(){this.o.refund();this.fresh();this.pk=this.table.view();this.dt=this.darts.view();this.hole=null;this.onchange('pk',this.pk);this.onchange('dt',this.dt)}
+ orphan(){this.o.refund();this.fresh();this.pk=this.table.view();this.dt=this.darts.view();this.hole=null;this.onchange('pk',this.pk);this.onchange('dt',this.dt);const o=this.rc;this.rc=this.desk.view();this.onrace(this.rc,o)}
 }
