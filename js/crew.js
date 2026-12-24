@@ -1,18 +1,19 @@
 // The Oozle Doozle Crew wall in the clubhouse. To use a real picture, put the file in the images folder
 // and name it here, for example photo:'images/bill.jpg'. Without one, a cartoon stands in.
 export const CREW=[
- {n:'Bill',hat:'santa',bg:'#7aa0c8',coat:'#a9713a'},
- {n:'Zky',hat:'shades',bg:'#b89ac8',coat:'#2ba6b0'},
+ {n:'Bill',photo:'images/bill.jpg',hat:'santa',bg:'#7aa0c8',coat:'#a9713a'},
+ {n:'Zky',photo:'images/zky.jpg',hat:'shades',bg:'#b89ac8',coat:'#2ba6b0'},
  {n:'Coz',hat:'cowboy',bg:'#d8b86a',coat:'#8a3fb0'},
- {n:'Billy',hat:'antlers',bg:'#8ab88a',coat:'#c8201f'},
+ {n:'Billy',photo:'images/billy.jpg',hat:'antlers',bg:'#8ab88a',coat:'#c8201f'},
  {n:'EJ',hat:'beanie',bg:'#c8987a',coat:'#2f62b8'},
  {n:'Varsam',hat:'crown',bg:'#98a8b8',coat:'#7a1f3a'},
- {n:'Chadd',hat:'cap',bg:'#7ab8b0',coat:'#e0862a'},
- {n:'Laggy',hat:'elf',bg:'#c88a9a',coat:'#1d8a57'},
- {n:'Matt',hat:'top',bg:'#a8b87a',coat:'#4a4e59'},
- {n:'Rik',hat:'muffs',bg:'#8a9ad8',coat:'#d6487e'},
+ {n:'Chadd',photo:'images/chadd.jpg',hat:'cap',bg:'#7ab8b0',coat:'#e0862a'},
+ {n:'Laggy',photo:'images/laggy.jpg',hat:'elf',bg:'#c88a9a',coat:'#1d8a57'},
+ {n:'Matt',photo:'images/matt.jpg',hat:'top',bg:'#a8b87a',coat:'#4a4e59'},
+ {n:'Rik',photo:'images/rik.jpg',hat:'muffs',bg:'#8a9ad8',coat:'#d6487e'},
  {n:'BL',hat:'cone',bg:'#d8a07a',coat:'#22406f'},
- {n:'Grady',hat:'chef',bg:'#7a9ac8',coat:'#c8501f'}];
+ {n:'Grady',photo:'images/grady.jpg',hat:'chef',bg:'#7a9ac8',coat:'#c8501f'},
+ {n:'Ryan',photo:'images/ryan.jpg',hat:'cap',bg:'#c8b07a',coat:'#3a5a7a'}];
 const PI=Math.PI;
 /* a 300 x 380 print: picture on top, name underneath */
 export function print(c,p,i,LF,img){const w=300,h=380;c.fillStyle='#f0e2c4';c.fillRect(0,0,w,h);c.save();c.beginPath();c.rect(18,18,264,280);c.clip();
