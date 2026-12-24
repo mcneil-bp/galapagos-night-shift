@@ -9,7 +9,7 @@ export class Net{
  constructor(on){this.cb=on;this.on=false;this.host=false;this.me=0;this.ps=new Map();this.con=new Map();this.code='';this.tries=0}
  get size(){return this.on?this.ps.size+1:1}
  card(p){return{id:p.id,name:clean(p.name)||'Bill',color:hex(p.color),look:this.look(p.look)}}
- look(l){l=l&&typeof l=='object'?l:{};const s=v=>typeof v=='string'&&/^[a-z]{2,10}$/.test(v)?v:'';return{paint:s(l.paint)||'red',bill:s(l.bill),hat:s(l.hat),disco:!!l.disco,ride:!!l.ride}}
+ look(l){l=l&&typeof l=='object'?l:{};const s=v=>typeof v=='string'&&/^[a-z]{2,10}$/.test(v)?v:'';return{paint:s(l.paint)||'red',bill:s(l.bill),face:s(l.face),top:s(l.top),hat:s(l.hat),disco:!!l.disco,ride:!!l.ride}}
  async lib(){if(window.Peer)return;await new Promise((r,j)=>{const s=document.createElement('script');s.src='js/peerjs.min.js';s.onload=r;s.onerror=()=>j(new Error('lib'));document.head.append(s)})}
  peer(id){const o=window.PEER||{debug:0};return id?new window.Peer(id,o):new window.Peer(o)}
  /* ---- hosting ---- */
@@ -24,7 +24,7 @@ export class Net{
  all(m,but){for(const[id,c]of this.con)if(id!==but&&c.open)try{c.send(m)}catch(e){}}
  /* host: something came from a guest. Pass it on, then use it here too */
  take(id,m){if(m.t=='p'){const s=this.pos(m.s);if(!s)return;this.all({t:'p',id,s},id);this.cb.pos(id,s)}
-  else if(m.t=='e'&&m.e&&typeof m.e.k=='string'){this.all({t:'e',id,e:m.e},id);this.cb.event(id,m.e)}
+  else if(m.t=='e'&&m.e&&typeof m.e.k=='string'){if(m.e.k!='cl')this.all({t:'e',id,e:m.e},id);this.cb.event(id,m.e)}
   else if(m.t=='look'){const p=this.ps.get(id);Object.assign(p,this.card({...p,...m}));this.all({t:'look',p},id);this.cb.look(p)}}
  pos(s){return Array.isArray(s)&&s.length>=7?[num(s[0],-900,900),num(s[1],-60,400),num(s[2],-900,900),num(s[3],-1e4,1e4),num(s[4],-40,40),num(s[5],-1,1),num(s[6],0,99)|0,num(s[7],0,9)|0,num(s[8],0,9)|0,num(s[9],0,9)|0]:null}
  /* ---- joining ---- */
