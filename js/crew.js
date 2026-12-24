@@ -3,7 +3,7 @@
 export const CREW=[
  {n:'Bill',photo:'images/bill.jpg',hat:'santa',bg:'#7aa0c8',coat:'#a9713a'},
  {n:'Zky',photo:'images/zky.jpg',hat:'shades',bg:'#b89ac8',coat:'#2ba6b0'},
- {n:'Coz',hat:'cowboy',bg:'#d8b86a',coat:'#8a3fb0'},
+ {n:'Coz',photo:'images/coz.jpg',hat:'cowboy',bg:'#d8b86a',coat:'#8a3fb0'},
  {n:'Billy',photo:'images/billy.jpg',hat:'antlers',bg:'#8ab88a',coat:'#c8201f'},
  {n:'EJ',hat:'beanie',bg:'#c8987a',coat:'#2f62b8'},
  {n:'Varsam',hat:'crown',bg:'#98a8b8',coat:'#7a1f3a'},
@@ -12,8 +12,7 @@ export const CREW=[
  {n:'Matt',photo:'images/matt.jpg',hat:'top',bg:'#a8b87a',coat:'#4a4e59'},
  {n:'Rik',photo:'images/rik.jpg',hat:'muffs',bg:'#8a9ad8',coat:'#d6487e'},
  {n:'BL',hat:'cone',bg:'#d8a07a',coat:'#22406f'},
- {n:'Grady',photo:'images/grady.jpg',hat:'chef',bg:'#7a9ac8',coat:'#c8501f'},
- {n:'Ryan',photo:'images/ryan.jpg',hat:'cap',bg:'#c8b07a',coat:'#3a5a7a'}];
+ {n:'Grady',photo:'images/grady.jpg',hat:'chef',bg:'#7a9ac8',coat:'#c8501f'}];
 const PI=Math.PI;
 /* a 300 x 380 print: picture on top, name underneath */
 export function print(c,p,i,LF,img){const w=300,h=380;c.fillStyle='#f0e2c4';c.fillRect(0,0,w,h);c.save();c.beginPath();c.rect(18,18,264,280);c.clip();
